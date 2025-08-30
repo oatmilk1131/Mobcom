@@ -1,0 +1,151 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #fff;
+  color: #1c1c1c;
+}
+
+header {
+  position: relative;
+  z-index: 1;
+}
+
+/* Top navigation (navy blue) */
+.nav-top {
+  background: #0c1c36;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  height: 70px;
+  color: #fff;
+  font-weight: 600;
+  position: relative;
+  z-index: 2;
+}
+
+/* Bottom navigation (beige) */
+.nav-bottom {
+  background: #fdfdf0;
+  height: 49px; /* 30% shorter than top */
+  display: flex;
+  align-items: center;
+  padding: 0 2rem;
+  color: #444;
+  font-size: 0.95rem;
+  position: relative;
+  border-bottom: 3px solid #0c1c36; /* or your desired color and thickness */
+  z-index: 1;
+}
+
+.hex-border {
+  position: absolute;
+  top: 0px;                /* stick to top */
+  left: 50%;
+  transform: translateX(-55%);
+  width: 450px;
+  height: 160px;
+  background: #12213b;
+  clip-path: polygon(
+    21% 0%, 79% 0%, 90% 50%, 
+    79% 100%, 21% 100%, 10% 50%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+  z-index: 10;
+}
+
+
+.hex {
+  width: 100%;
+  height: 100%;
+  background: #fdfdf0;
+  clip-path: polygon(20% 0%, 80% 0%, 90% 50%, 80% 100%, 20% 100%, 10% 50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px;
+}
+
+.hex img {
+  width: 100px;
+}
+
+.search-bar {
+  background: #fff;
+  border-radius: 5px;
+  padding: 0.3rem 0.6rem;
+  border: none;
+}
+
+main {
+  padding: 2rem;
+  max-width: 900px;
+  margin: auto;
+}
+
+h1 {
+  font-family: 'Roca One', cursive;
+  font-size: 2rem;
+  color: #e1701a;
+}
+
+h2 {
+  font-weight: 600;
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  flex: 1 1 250px;
+  padding: 0.7rem;
+  border-radius: 15px;
+  border: 1px solid #ddd;
+  background: #f1f1e8;
+  font-size: 1rem;
+}
+
+.full-width {
+  flex: 1 1 100%;
+}
+
+button {
+  background: #0c1c36;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.8rem 2rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+  margin-top: 1rem;
+}
+
+footer {
+  border-top: 5px solid #e1701a;
+  margin-top: 2rem;
+}
+
+/* Responsive behavior */
+@media (max-width: 768px) {
+  .nav-top .nav-left,
+  .nav-top .nav-right,
+  .nav-bottom {
+    display: none;
+  }
+  .hex-container {
+    transform: translateX(-50%) scale(0.8);
+  }
+}

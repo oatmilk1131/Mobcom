@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CIST Registration</title>
+  <link rel="stylesheet" href="Reg.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <span class="reg-text">Registration</span>
+    <div class="search-box">
+      <input type="text" placeholder="Search...">
+      <button><img src="https://cdn-icons-png.flaticon.com/512/622/622669.png" alt="Search"></button>
+    </div>
+    <!-- Hamburger Icon (hidden by default) -->
+    <div class="hamburger" onclick="toggleSidebar()">☰</div>
+  </div>
+
+  <!-- Second Layer -->
+  <div class="nav-layer">
+    <div class="breadcrumb">
+      <a class="" href="#"><i class="fa-solid fa-house"></i></a> > <a href="qr.html">My ID Ref</a> 
+    </div>
+
+    <!-- Hexagon -->
+    <div class="hex-border">
+      <div class="hex">
+        <img src="LOGO (1).png" alt="Logo">
+      </div>
+    </div>
+  </div>
+
+  <!-- Sidebar Navigation (mobile only) -->
+  <div id="sidebar" class="sidebar">
+    <a href="javascript:void(0)" class="closebtn" onclick="toggleSidebar()">×</a>
+    <a href="#">Home</a>
+    <a href="#">Registration</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+  </div>
+<main class="id-card">
+  <div class="front">
+    <h2>Student ID</h2>
+    <p id="name"></p>
+    <p id="email"></p>
+    <p id="phone"></p>
+  </div>
+  <div class="back">
+    <p>CIST Institute of Science and Technology</p>
+    <p>ID: 2025XXXX</p>
+  </div>
+</main>
+
+<script>
+const userData = JSON.parse(localStorage.getItem('userData'));
+if (userData) {
+  document.getElementById('name').innerText = `${userData.firstName} ${userData.middleName} ${userData.lastName}`;
+  document.getElementById('email').innerText = `Email: ${userData.email}`;
+  document.getElementById('phone').innerText = `Phone: ${userData.phone}`;
+} else {
+  alert("No registration data found!");
+  window.location.href = "reg.html";
+}
+</script>
+
+</body>
+</html>
